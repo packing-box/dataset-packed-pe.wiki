@@ -1,3 +1,5 @@
+Here is the script that was used to generate the Enigma Virtual Box samples using GUI automation:
+
 ```python
 import codext
 import os
