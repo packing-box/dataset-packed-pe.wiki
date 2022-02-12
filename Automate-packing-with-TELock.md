@@ -1,6 +1,7 @@
 Here is the script that was used to generate the TELock samples using GUI automation:
 
 ```python
+import codext
 import os
 import pyautogui as pag
 import time
