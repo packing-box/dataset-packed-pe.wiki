@@ -3,6 +3,7 @@ Here is the script that was used to generate the Themida samples using GUI autom
 ```python
 import os
 import pyautogui as pag
+import pyperclip
 import time
 
 pag.PAUSE = .2
