@@ -22,29 +22,29 @@ def pack(filename):
     fin = os.path.join(HOME, "not-packed", filename)
     fout = os.path.join(HOME, "Enigma Virtual Box", "enigmavb_" + filename)
     # click on "Enter Input File Name" field and fill in the input file
-    pag.click(1840, 815)
+    pag.click(580, 240)
     pag.hotkey("ctrl", "a")
     pag.press("backspace")
     type_path(fin)
     # click on "Enter Output File Name" field and fill in the output file
-    pag.click(1840, 855)
+    pag.click(580, 280)
     pag.hotkey("ctrl", "a")
     pag.press("backspace")
     type_path(fout)
     # click on the "Process" button
-    pag.click(2100, 1240)
+    pag.click(1140, 670)
     # wait for the button to become "Close" and then click on it
     button = None
     while not button:
         time.sleep(.5)
         button = pag.locateCenterOnScreen(PBAR_IMG, grayscale=True)
-    pag.click(2030, 1140)
+    pag.click(1070, 570)
     print("SUCCESS")
-    # now free the input fields
-    pag.click(1840, 815)
+    # now clear the input fields
+    pag.click(580, 240)
     pag.hotkey("ctrl", "a")
     pag.press("backspace")
-    pag.click(1840, 855)
+    pag.click(580, 280)
     pag.hotkey("ctrl", "a")
     pag.press("backspace")
 
