@@ -7,11 +7,13 @@ import time
 
 pag.PAUSE = .2
 
+HOME = os.path.join(os.path.expanduser("~"), "Desktop")
+
 # setting: stick Themida's window to the left half of the screen
 def pack(filename):
     # does not use ":" as it does not translate to the right character (keyboard layout issue)
-    fin = os.path.join("..", "Notpacked", filename)
-    fout = os.path.join("..", "Themida-Samples", "themida_" + filename)
+    fin = os.path.join(HOME, "not-packed", filename)
+    fout = os.path.join(HOME, "Themida", "themida_" + filename)
     # click on "Input Filename" field and fill in the input file
     pag.click(400, 280)
     pag.hotkey("ctrl", "a")
@@ -29,7 +31,7 @@ def pack(filename):
     button = None
     while not button:
         time.sleep(.5)
-        button = pag.locateCenterOnScreen("C:/Users/REM/Desktop/Themida/close-button.png", grayscale=True)
+        button = pag.locateCenterOnScreen(os.path.join(HOME, "Themida/close-button.png"), grayscale=True)
     pag.click(700, 670)
     # now free the input fields
     pag.click(400, 280)
@@ -39,6 +41,6 @@ def pack(filename):
     pag.hotkey("ctrl", "a")
     pag.press("backspace")
 
-for f in os.listdir("Notpacked"):
+for f in os.listdir("not-packed"):
     pack(f)
 ```
