@@ -48,6 +48,8 @@ def pack(filename):
     pag.hotkey("ctrl", "a")
     pag.press("backspace")
 
+# this function is a workaround to this issue:
+#  https://stackoverflow.com/questions/59604162/typewrite-character-with-pyautogui
 def type_path(path):
     if path.startswith("C:"):
         path = path[2:]
