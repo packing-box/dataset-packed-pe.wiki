@@ -6,7 +6,6 @@ import os
 import pyautogui as pag
 import pyperclip
 import time
-from pywinauto.application import Application
 
 HOME = os.path.join(os.path.expanduser("~"), "Desktop")
 PBAR_IMG_B64 = b"""iVBORw0KGgoAAAANSUhEUgAAAioAAAAmCAYAAADqbbDhAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJ
@@ -18,6 +17,7 @@ PBAR_IMG = os.path.join(HOME, "enigmavb-progressbar.png")
 with open(PBAR_IMG, 'wb') as f:
 	f.write(codext.decode(PBAR_IMG_B64, "base64"))
 
+# setting: Enigma Virtual Box is open at its default position
 def pack(filename):
     fin = os.path.join(HOME, "not-packed", filename)
     fout = os.path.join(HOME, "Enigma Virtual Box", "enigmavb_" + filename)
