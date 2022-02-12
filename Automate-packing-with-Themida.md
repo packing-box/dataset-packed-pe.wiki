@@ -18,12 +18,12 @@ def pack(filename):
     pag.click(400, 280)
     pag.hotkey("ctrl", "a")
     pag.press("backspace")
-    pag.typewrite(fin, interval=.01)
+    type_path(fin)
     # click on "Output Filename" field and fill in the output file
     pag.click(400, 310)
     pag.hotkey("ctrl", "a")
     pag.press("backspace")
-    pag.typewrite(fout, interval=.01)
+    type_path(fout)
     # click on the "Protect" button then "OK"
     pag.click(250, 150)
     pag.click(980, 500)
@@ -40,6 +40,16 @@ def pack(filename):
     pag.click(400, 310)
     pag.hotkey("ctrl", "a")
     pag.press("backspace")
+
+# this function is a workaround to this issue:
+#  https://stackoverflow.com/questions/59604162/typewrite-character-with-pyautogui
+def type_path(path):
+    if path.startswith("C:"):
+        path = path[2:]
+        pag.typewrite("C", interval=.01)
+        pyperclip.copy(":")
+        pag.hotkey("ctrl", "v", interval=.01)
+    pag.typewrite(path, interval=.01)
 
 for f in os.listdir("not-packed"):
     pack(f)
