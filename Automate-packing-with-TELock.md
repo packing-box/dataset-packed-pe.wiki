@@ -6,13 +6,23 @@ import pyautogui as pag
 import time
 from pywinauto.application import Application
 
-app = Application(backend="win32").start("C:/Users/REM/Desktop/telock.exe")
+HOME = os.path.join(os.path.expanduser("~"), "Desktop")
+READY_IMG_B64 = b"""iVBORw0KGgoAAAANSUhEUgAAAEYAAAAXCAYAAAC2/DnWAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMA
+AA7DAcdvqGQAAAErSURBVFhH7ZTRDcMgDESZinnYhjXyzy7MwgZuCZgYYldqC1FTOdKTgNgovpxtUkqgnFFhBMy2baCcUccIqDACKozA98JED9YYMBQX+NhP
+CG6/0wXm3UKmCdM+fHYhfyNM3Vsfy74WhtACgyMusx5iPY/eHvEOhYngLY0L4HLMTHcS1jqGfWfBx7rGIsdzkoPi5X0RrMaNd09myYxBt9A/T2nFDLlH8Q4C
+3t8JVVzS4ojLZjPXMXXdC1P/8JDXvSPFvxamOsj5va1auy5geit1BbNClaJLi5R1Oe/F7YQgexSKbSlpnfPeZP6MGYdiK4QUQ/L28+eAzTlcCx7Dd7gf2+hn
+hbmcIszKNsrcSpjDSWQGLeKGjrkGFUZAhREwoA/7qGMEVBgBFYYlwQNt1G77WkCtwwAAAABJRU5ErkJggg=="""
+READY_IMG = os.path.join(HOME, "telock-ready.png")
+with open(READY_IMG, 'wb') as f:
+	f.write(codext.decode(READY_IMG_B64, "base64"))
+
+app = Application(backend="win32").start(os.path.join(HOME, "telock.exe")
 dlg = app.window(title="tElock v0.98")
 
 def pack(filename):
-    fin = os.path.join("C:\\Users\\REM\\Desktop\\Notpacked-full", filename)
+    fin = os.path.join(HOME, "not-packed", filename)
     bak = fin + ".bak"
-    fout = os.path.join("C:\\Users\\REM\\Desktop\\TELock-Samples", "telock_" + filename)
+    fout = os.path.join(HOME, "TELock", "telock_" + filename)
     # open the input file
     dlg.menu_select("File->Open")
     dlg2 = app.window(title="Select a File...")
@@ -37,7 +47,7 @@ def pack(filename):
             del dlg3
         except:
             pass
-        button = pag.locateCenterOnScreen("C:/Users/REM/Desktop/telock-ready.png", grayscale=True)
+        button = pag.locateCenterOnScreen(os.path.join(HOME, "telock-ready.png"), grayscale=True)
     # now rename and move files
     # if the size is the same between the locked and the backup files, then it failed
     while True:
@@ -57,12 +67,12 @@ def pack(filename):
     os.rename(bak, fin)
 
 last_one = None
-for f in os.listdir("Notpacked-full"):
-    fout = os.path.join("C:\\Users\\REM\\Desktop\\TELock-Samples", "telock_" + f)
+for f in os.listdir("not-packed"):
+    fout = os.path.join(HOME, "TELock", "telock_" + f)
     if os.path.exists(fout):
         last_one = f
 
-for f in os.listdir("Notpacked-full"):
+for f in os.listdir("not-packed"):
     if last_one:
         if f == last_one:
             last_one = None
@@ -71,4 +81,6 @@ for f in os.listdir("Notpacked-full"):
     m += " " * (40 - len(f))
     print(m, end="\t")
     pack(f)
+
+os.remove(READY_IMG)
 ```
