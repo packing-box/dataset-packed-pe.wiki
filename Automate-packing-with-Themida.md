@@ -32,7 +32,7 @@ def pack(filename):
     button = None
     while not button:
         time.sleep(.5)
-        button = pag.locateCenterOnScreen(os.path.join(HOME, "Themida/close-button.png"), grayscale=True)
+        button = pag.locateCenterOnScreen(os.path.join(HOME, "close-button.png"), grayscale=True)
     pag.click(700, 670)
     # now free the input fields
     pag.click(400, 280)
