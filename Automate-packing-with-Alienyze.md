@@ -6,7 +6,6 @@ import os
 import pyautogui as pag
 import pyperclip
 import time
-from pywinauto.application import Application
 
 HOME = os.path.join(os.path.expanduser("~"), "Desktop")
 PBAR_IMG_B64 = b"""iVBORw0KGgoAAAANSUhEUgAAAlYAAAAjCAYAAABW1UREAAAAAXNSR0IArs4c
