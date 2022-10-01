@@ -7,3 +7,7 @@ The scripts provided in this wiki were run on Windows 10 with Python 3.5.2 using
 ## Simple Bulk Packing Scripts
 
 Two basic scripts are also provided for Amber and Eronana's Packer for bulk-packing and making the related folder of this repository.
+
+## Packing Errors
+
+Some scripts are also provided for cleaning up the [reference dataset](https://github.com/chesvectain/PackingData).
