@@ -1,3 +1,5 @@
+Here is the script that was used to generate the Amber samples using CLI automation:
+
 ```python
 #!/usr/bin/python3
 from tinyscript import *
